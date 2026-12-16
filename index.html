@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJ Movies — Official Android &amp; TV App Download</title>
+  <meta name="description" content="Download JJ Movies official app for Android Mobile and Android TV with True Dolby 5.1 Surround Sound." />
+  <style>
+    :root {
+      --bg: #050507;
+      --card: #0d0e13;
+      --card-hover: #14161f;
+      --border: rgba(255, 255, 255, 0.1);
+      --red: #e50914;
+      --red-bright: #ff2432;
+      --red-glow: rgba(229, 9, 20, 0.35);
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(229, 9, 20, 0.24), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 50% 105%, rgba(229, 9, 20, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    .topbar {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .jj-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff2a38, #b3000c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -1px;
+      box-shadow: 0 0 22px var(--red-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .safe-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #d1d5db;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .safe-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 18px 44px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 20px 6px 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6.2vw, 54px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+      text-shadow: 0 0 28px rgba(229, 9, 20, 0.45);
+    }
+
+    .hero-colon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 12px auto 16px;
+    }
+
+    .hero-colon i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      margin: 0 auto 20px;
+      color: #b4bcc8;
+      font-size: 14.5px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .f-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e5e7eb;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .f-pill.red {
+      border-color: rgba(229, 9, 20, 0.45);
+      background: rgba(229, 9, 20, 0.12);
+      color: #ff6b74;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: linear-gradient(180deg, var(--red-bright), var(--red));
+      color: #fff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 26px var(--red-glow);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(229, 9, 20, 0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(229, 9, 20, 0.14);
+      border-color: rgba(229, 9, 20, 0.5);
+    }
+
+    .hero-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Section Header */
+    .section-head {
+      text-align: center;
+      margin: 26px 0 18px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 4px;
+    }
+
+    /* Pick Your Device (Only Android Mobile & Android TV) */
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .device-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .device-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .device-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(229, 9, 20, 0.45);
+    }
+
+    .device-card.active {
+      background: linear-gradient(180deg, rgba(229, 9, 20, 0.14), rgba(13, 14, 19, 0.98));
+      border-color: var(--red);
+      box-shadow: 0 0 28px rgba(229, 9, 20, 0.22);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .card-badge.recommended {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .card-badge.dolby {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .device-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .device-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(229, 9, 20, 0.14);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .device-title-row h3 {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .device-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .device-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #f3f4f6;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* Active Install & Download Panel */
+    .install-panel {
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.12), rgba(13, 14, 19, 0.96) 55%);
+      border: 1.5px solid rgba(229, 9, 20, 0.38);
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .install-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .install-panel h3 {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .install-panel p {
+      color: #cbd5e1;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .step-chip b {
+      color: var(--red);
+    }
+
+    .tv-code-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: #fde68a;
+    }
+
+    .tv-code-box.show {
+      display: flex;
+    }
+
+    .copy-code-btn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .panel-preview {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .screen-graphic {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tv-frame {
+      width: 128px;
+      height: 78px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.28), #090a0f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .tv-frame::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      width: 46px;
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .phone-frame {
+      width: 44px;
+      height: 74px;
+      border-radius: 9px;
+      border: 2px solid rgba(229, 9, 20, 0.65);
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.25), #090a0f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 0 16px var(--red);
+    }
+
+    .panel-preview small {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-top: 6px;
+    }
+
+    /* Animated Genre Marquee Box */
+    .marquee-box {
+      background: var(--card);
+      border: 1.5px solid rgba(229, 9, 20, 0.3);
+      border-radius: 18px;
+      padding: 18px 0 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 40px rgba(229, 9, 20, 0.08);
+    }
+
+    .marquee-box::before,
+    .marquee-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 64px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .marquee-box::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--card), transparent);
+    }
+
+    .marquee-box::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--card), transparent);
+    }
+
+    .marquee-label {
+      padding: 0 20px 12px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: #ff4d5a;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .marquee-track-wrap {
+      display: flex;
+      width: max-content;
+      margin-bottom: 10px;
+    }
+
+    .marquee-track-wrap:last-child {
+      margin-bottom: 0;
+    }
+
+    .marquee-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-right: 18px;
+      animation: scrollLeft 26s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-row.reverse {
+      animation: scrollRight 30s linear infinite;
+    }
+
+    .marquee-box:hover .marquee-row {
+      animation-play-state: paused;
+    }
+
+    .genre-word {
+      font-size: clamp(16px, 2.8vw, 22px);
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .genre-word.red {
+      color: var(--red);
+      text-shadow: 0 0 18px rgba(229, 9, 20, 0.5);
+    }
+
+    .genre-word.gold {
+      color: #fbbf24;
+      text-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .genre-dot {
+      color: rgba(255, 255, 255, 0.18);
+      font-size: 14px;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes scrollRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      color: #71717a;
+      font-size: 12px;
+    }
+
+    .footer span {
+      color: var(--red);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="jj-logo">JJ</div>
+      <div class="brand-text">
+        <strong>JJ MOVIES</strong>
+        <span>DOLBY 5.1 • AD-FREE</span>
+      </div>
+    </div>
+    <div class="safe-pill">
+      <span class="safe-dot"></span> Verified Official APKs
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Everything You <span>Love</span> to Watch</h1>
+      <div class="hero-colon"><i></i><i></i></div>
+      <p class="hero-sub">
+        Unlimited movies &amp; series in Full HD with True Dolby 5.1 Surround Sound.
+        Install our official app on your Android Phone or Android TV.
+      </p>
+
+      <div class="feature-pills">
+        <span class="f-pill red">🔊 True Dolby 5.1</span>
+        <span class="f-pill">100% Ad-Free</span>
+        <span class="f-pill">Full HD &amp; Dual Audio</span>
+        <span class="f-pill">1-Click APK Install</span>
+      </div>
+
+      <div class="hero-cta-row">
+        <a id="heroMobileBtn" class="btn-primary" href="#" download>
+          ⬇ Download Mobile APK
+        </a>
+        <a id="heroTvBtn" class="btn-secondary" href="#" download>
+          📺 Download Android TV APK
+        </a>
+      </div>
+      <div class="hero-hint">Only available on Android Mobile &amp; Android TV • Choose your device below</div>
+    </section>
+
+    <!-- Device Selector (Only Android Mobile & Android TV) -->
+    <div class="section-head">
+      <div class="section-eyebrow">GET JJ MOVIES</div>
+      <h2>Pick your device</h2>
+      <p>Available exclusively for Android smartphones and Android TV / Fire TV</p>
+    </div>
+
+    <section class="device-grid">
+      <div id="cardMobile" class="device-card active" onclick="selectDevice('mobile')">
+        <span class="card-badge recommended">YOUR DEVICE</span>
+        <div class="device-title-row">
+          <div class="device-icon">📱</div>
+          <h3>ANDROID MOBILE</h3>
+        </div>
+        <div class="device-sub">Android Phones &amp; Tablets</div>
+        <span id="mobileVerTag" class="device-tag">FREE MOBILE APK • v1.0.5</span>
+      </div>
+
+      <div id="cardTv" class="device-card" onclick="selectDevice('tv')">
+        <span class="card-badge dolby">DOLBY 5.1</span>
+        <div class="device-title-row">
+          <div class="device-icon">📺</div>
+          <h3>ANDROID TV</h3>
+        </div>
+        <div class="device-sub">Android TV, Google TV &amp; Firestick</div>
+        <span id="tvVerTag" class="device-tag">TV REMOTE APK • v2.0.1</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Install & Download Box -->
+    <section class="install-panel">
+      <div>
+        <h3 id="panelTitle">JJ Movies for Android Mobile</h3>
+        <p id="panelDesc">
+          Full HD player with multi-audio tracks, subtitles, brightness/volume swipe gestures, and auto-resume.
+        </p>
+
+        <div id="tvCodeBox" class="tv-code-box">
+          <span>📺 Downloader App Code: <strong id="tvCodeVal">543210</strong></span>
+          <button type="button" class="copy-code-btn" onclick="copyTvCode()">Copy Code</button>
+        </div>
+
+        <div class="steps-list">
+          <span class="step-chip"><b>1.</b> Download APK</span>
+          <span class="step-chip"><b>2.</b> Allow Unknown Sources</span>
+          <span class="step-chip"><b>3.</b> Install &amp; Watch</span>
+        </div>
+
+        <a id="panelDlBtn" class="btn-primary" href="#" download>
+          ⬇ Download Mobile APK
+        </a>
+      </div>
+
+      <div class="panel-preview">
+        <div class="screen-graphic">
+          <div class="tv-frame"><div class="play-circle">▶</div></div>
+          <div class="phone-frame"><div class="play-circle">▶</div></div>
+        </div>
+        <strong style="font-size:13px;display:block;">Native LibVLC Cinema Engine</strong>
+        <small>Turn on "Install from Unknown Sources" if prompted.</small>
+      </div>
+    </section>
+
+    <!-- Animated Genre Marquee ("WE LOVE THIS") -->
+    <section class="marquee-box" aria-label="Featured Genres">
+      <div class="marquee-label">♥ WE LOVE THIS</div>
+
+      <div class="marquee-track-wrap">
+        <div class="marquee-row" id="marqueeRow1"></div>
+      </div>
+
+      <div class="marquee-track-wrap">
+        <div class="marquee-row reverse" id="marqueeRow2"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>♥</span> Made for movie lovers • JJ Movies Official Download Hub • jjmovies.dpdns.org
+    </footer>
+  </main>
+
+  <script>
+    // ============================================================
+    // MEE APK DOWNLOAD LINKS & VERSIONS IKKADA UPDATE CHEYANDI
+    // ============================================================
+    var APP_CONFIG = {
+      mobileApkUrl: "https://github.com/YOUR_USERNAME/YOUR_MOBILE_REPO/releases/latest/download/jj-movies.apk",
+      mobileVersion: "v1.0.5",
+      tvApkUrl: "https://github.com/YOUR_USERNAME/YOUR_TV_REPO/releases/latest/download/jj-movies-tv.apk",
+      tvVersion: "v2.0.1",
+      tvDownloaderCode: "543210"
+    };
+
+    document.getElementById("heroMobileBtn").href = APP_CONFIG.mobileApkUrl;
+    document.getElementById("heroTvBtn").href = APP_CONFIG.tvApkUrl;
+    document.getElementById("mobileVerTag").textContent = "FREE MOBILE APK • " + APP_CONFIG.mobileVersion;
+    document.getElementById("tvVerTag").textContent = "TV REMOTE APK • " + APP_CONFIG.tvVersion;
+    document.getElementById("tvCodeVal").textContent = APP_CONFIG.tvDownloaderCode;
+
+    function selectDevice(type) {
+      var isTv = type === "tv";
+      document.getElementById("cardMobile").classList.toggle("active", !isTv);
+      document.getElementById("cardTv").classList.toggle("active", isTv);
+
+      var titleEl = document.getElementById("panelTitle");
+      var descEl = document.getElementById("panelDesc");
+      var btnEl = document.getElementById("panelDlBtn");
+      var codeBox = document.getElementById("tvCodeBox");
+
+      if (isTv) {
+        titleEl.textContent = "JJ Movies for Android TV & Fire TV";
+        descEl.textContent = "D-Pad remote-friendly cinema UI with True Dolby 5.1 / DTS passthrough and instant playback.";
+        btnEl.textContent = "⬇ Download TV APK (" + APP_CONFIG.tvVersion + ")";
+        btnEl.href = APP_CONFIG.tvApkUrl;
+        codeBox.classList.add("show");
+      } else {
+        titleEl.textContent = "JJ Movies for Android Mobile";
+        descEl.textContent = "Full HD player with multi-audio tracks, subtitles, brightness/volume swipe gestures, and auto-resume.";
+        btnEl.textContent = "⬇ Download Mobile APK (" + APP_CONFIG.mobileVersion + ")";
+        btnEl.href = APP_CONFIG.mobileApkUrl;
+        codeBox.classList.remove("show");
+      }
+    }
+
+    function copyTvCode() {
+      var code = APP_CONFIG.tvDownloaderCode;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code);
+      }
+      var btn = document.querySelector(".copy-code-btn");
+      btn.textContent = "✓ Copied!";
+      setTimeout(function () { btn.textContent = "Copy Code"; }, 1800);
+    }
+
+    // Build seamless looping genre rows
+    var row1Items = [
+      { text: "ACTION", cls: "red" },
+      { text: "FANTASY", cls: "" },
+      { text: "MYSTERY", cls: "" },
+      { text: "FAMILY", cls: "gold" },
+      { text: "THRILLER", cls: "red" },
+      { text: "SCI-FI", cls: "" },
+      { text: "ADVENTURE", cls: "" }
+    ];
+
+    var row2Items = [
+      { text: "CRIME", cls: "" },
+      { text: "DRAMA", cls: "gold" },
+      { text: "COMEDY", cls: "red" },
+      { text: "HORROR", cls: "" },
+      { text: "HISTORY", cls: "red" },
+      { text: "ANIMATION", cls: "" },
+      { text: "ROMANCE", cls: "" }
+    ];
+
+    function populateMarquee(elId, list) {
+      var el = document.getElementById(elId);
+      var html = "";
+      // Repeat 4 times for seamless 50% translate3d infinite loop
+      for (var r = 0; r < 4; r++) {
+        for (var i = 0; i < list.length; i++) {
+          html += '<span class="genre-word ' + list[i].cls + '">' + list[i].text + '</span>';
+          html += '<span class="genre-dot">•</span>';
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    populateMarquee("marqueeRow1", row1Items);
+    populateMarquee("marqueeRow2", row2Items);
+
+    // Auto-select Android TV if opened on a TV browser
+    if (/Android TV|BRAVIA|AFT|MiTV|SmartTV/i.test(navigator.userAgent || "")) {
+      selectDevice("tv");
+    } else {
+      selectDevice("mobile");
+    }
+  </script>
+</body>
+</html>
