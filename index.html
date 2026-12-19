@@ -38,6 +38,10 @@
       line-height: 1.5;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     .topbar {
       max-width: 1040px;
       margin: 0 auto;
@@ -262,6 +266,12 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
       margin-bottom: 18px;
+    }
+
+    .device-grid.single {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      margin: 0 auto 18px;
     }
 
     @media (max-width: 600px) {
@@ -653,25 +663,25 @@
         <span class="f-pill">1-Click APK Install</span>
       </div>
 
-      <div class="hero-cta-row">
-        <a id="heroMobileBtn" class="btn-primary" href="./jj-movies.apk" download>
+      <div id="heroCtaRow" class="hero-cta-row hidden">
+        <a id="heroMobileBtn" class="btn-primary hidden" href="./jj-movies.apk" download>
           ⬇ Download Mobile APK
         </a>
-        <a id="heroTvBtn" class="btn-secondary" href="./jj-movies-tv.apk" download>
+        <a id="heroTvBtn" class="btn-secondary hidden" href="./jj-movies-tv.apk" download>
           📺 Download Android TV APK
         </a>
       </div>
-      <div class="hero-hint">Only available on Android Mobile &amp; Android TV • Choose your device below</div>
+      <div id="heroHint" class="hero-hint hidden">Only available on Android Mobile &amp; Android TV • Choose your device below</div>
     </section>
 
-    <div class="section-head">
+    <div id="deviceSectionHead" class="section-head hidden">
       <div class="section-eyebrow">GET JJ MOVIES</div>
       <h2>Pick your device</h2>
       <p>Available exclusively for Android smartphones and Android TV / Fire TV</p>
     </div>
 
-    <section class="device-grid">
-      <div id="cardMobile" class="device-card active" onclick="selectDevice('mobile')">
+    <section id="deviceGrid" class="device-grid hidden">
+      <div id="cardMobile" class="device-card hidden" onclick="selectDevice('mobile')">
         <span class="card-badge recommended">YOUR DEVICE</span>
         <div class="device-title-row">
           <div class="device-icon">📱</div>
@@ -681,7 +691,7 @@
         <span id="mobileVerTag" class="device-tag">FREE MOBILE APK • v2.0.12</span>
       </div>
 
-      <div id="cardTv" class="device-card" onclick="selectDevice('tv')">
+      <div id="cardTv" class="device-card hidden" onclick="selectDevice('tv')">
         <span class="card-badge dolby">DOLBY 5.1</span>
         <div class="device-title-row">
           <div class="device-icon">📺</div>
@@ -692,7 +702,7 @@
       </div>
     </section>
 
-    <section class="install-panel">
+    <section id="installPanel" class="install-panel hidden">
       <div>
         <h3 id="panelTitle">JJ Movies for Android Mobile</h3>
         <p id="panelDesc">
@@ -792,6 +802,43 @@
       setTimeout(function () { btn.textContent = "Copy Code"; }, 1800);
     }
 
+    function applyAvailability(hasMobile, hasTv) {
+      if (!hasMobile && !hasTv) return;
+
+      document.getElementById("heroCtaRow").classList.remove("hidden");
+      document.getElementById("heroHint").classList.remove("hidden");
+      document.getElementById("deviceSectionHead").classList.remove("hidden");
+      document.getElementById("deviceGrid").classList.remove("hidden");
+      document.getElementById("installPanel").classList.remove("hidden");
+
+      if (hasMobile) {
+        document.getElementById("heroMobileBtn").classList.remove("hidden");
+        document.getElementById("cardMobile").classList.remove("hidden");
+      }
+      if (hasTv) {
+        document.getElementById("heroTvBtn").classList.remove("hidden");
+        document.getElementById("cardTv").classList.remove("hidden");
+      }
+
+      if (hasMobile !== hasTv) {
+        document.getElementById("deviceGrid").classList.add("single");
+      }
+
+      var isTvBrowser = /Android TV|BRAVIA|AFT|MiTV|SmartTV/i.test(navigator.userAgent || "");
+      if (hasTv && (!hasMobile || isTvBrowser)) {
+        selectDevice("tv");
+      } else {
+        selectDevice("mobile");
+      }
+    }
+
+    fetch("/api/status", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { mobile: false, tv: false }; })
+      .then(function (data) {
+        applyAvailability(Boolean(data.mobile), Boolean(data.tv));
+      })
+      .catch(function () {});
+
     var row1Items = [
       { text: "ACTION", cls: "red" },
       { text: "FANTASY", cls: "" },
@@ -826,12 +873,6 @@
 
     populateMarquee("marqueeRow1", row1Items);
     populateMarquee("marqueeRow2", row2Items);
-
-    if (/Android TV|BRAVIA|AFT|MiTV|SmartTV/i.test(navigator.userAgent || "")) {
-      selectDevice("tv");
-    } else {
-      selectDevice("mobile");
-    }
   </script>
 </body>
 </html>
