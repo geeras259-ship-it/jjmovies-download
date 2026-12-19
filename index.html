@@ -209,6 +209,15 @@
       box-shadow: 0 12px 32px rgba(229, 9, 20, 0.55);
     }
 
+    .btn-disabled {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #9ca3af !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: none !important;
+      cursor: not-allowed !important;
+      pointer-events: none;
+    }
+
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -268,12 +277,6 @@
       margin-bottom: 18px;
     }
 
-    .device-grid.single {
-      grid-template-columns: 1fr;
-      max-width: 480px;
-      margin: 0 auto 18px;
-    }
-
     @media (max-width: 600px) {
       .device-grid {
         grid-template-columns: 1fr;
@@ -323,6 +326,12 @@
       background: rgba(245, 158, 11, 0.16);
       border: 1px solid rgba(245, 158, 11, 0.45);
       color: #fbbf24;
+    }
+
+    .card-badge.soon {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #d1d5db;
     }
 
     .device-title-row {
@@ -681,8 +690,8 @@
     </div>
 
     <section id="deviceGrid" class="device-grid hidden">
-      <div id="cardMobile" class="device-card hidden" onclick="selectDevice('mobile')">
-        <span class="card-badge recommended">YOUR DEVICE</span>
+      <div id="cardMobile" class="device-card" onclick="selectDevice('mobile')">
+        <span id="mobileBadge" class="card-badge recommended">YOUR DEVICE</span>
         <div class="device-title-row">
           <div class="device-icon">📱</div>
           <h3>ANDROID MOBILE</h3>
@@ -691,14 +700,14 @@
         <span id="mobileVerTag" class="device-tag">FREE MOBILE APK • LATEST</span>
       </div>
 
-      <div id="cardTv" class="device-card hidden" onclick="selectDevice('tv')">
-        <span class="card-badge dolby">DOLBY 5.1</span>
+      <div id="cardTv" class="device-card" onclick="selectDevice('tv')">
+        <span id="tvBadge" class="card-badge soon">COMING SOON</span>
         <div class="device-title-row">
           <div class="device-icon">📺</div>
           <h3>ANDROID TV</h3>
         </div>
         <div class="device-sub">Android TV, Google TV &amp; Firestick</div>
-        <span id="tvVerTag" class="device-tag">TV REMOTE APK • LATEST</span>
+        <span id="tvVerTag" class="device-tag">TV REMOTE APK • COMING SOON</span>
       </div>
     </section>
 
@@ -761,14 +770,16 @@
       tvDownloaderCode: "543210"
     };
 
+    var appStatus = { mobile: false, tv: false };
+
     document.getElementById("heroMobileBtn").href = APP_CONFIG.mobileApkUrl;
     document.getElementById("heroTvBtn").href = APP_CONFIG.tvApkUrl;
-    document.getElementById("mobileVerTag").textContent = "FREE MOBILE APK • " + APP_CONFIG.mobileVersion;
-    document.getElementById("tvVerTag").textContent = "TV REMOTE APK • " + APP_CONFIG.tvVersion;
     document.getElementById("tvCodeVal").textContent = APP_CONFIG.tvDownloaderCode;
 
     function selectDevice(type) {
       var isTv = type === "tv";
+      var isAvailable = isTv ? appStatus.tv : appStatus.mobile;
+
       document.getElementById("cardMobile").classList.toggle("active", !isTv);
       document.getElementById("cardTv").classList.toggle("active", isTv);
 
@@ -780,15 +791,29 @@
       if (isTv) {
         titleEl.textContent = "JJ Movies for Android TV & Fire TV";
         descEl.textContent = "D-Pad remote-friendly cinema UI with True Dolby 5.1 / DTS passthrough and instant playback.";
-        btnEl.textContent = "⬇ Download TV APK (" + APP_CONFIG.tvVersion + ")";
-        btnEl.href = APP_CONFIG.tvApkUrl;
-        codeBox.classList.add("show");
       } else {
         titleEl.textContent = "JJ Movies for Android Mobile";
         descEl.textContent = "Full HD player with multi-audio tracks, subtitles, brightness/volume swipe gestures, and auto-resume.";
-        btnEl.textContent = "⬇ Download Mobile APK (" + APP_CONFIG.mobileVersion + ")";
-        btnEl.href = APP_CONFIG.mobileApkUrl;
+      }
+
+      if (!isAvailable) {
+        btnEl.textContent = "⏳ Coming Soon";
+        btnEl.removeAttribute("href");
+        btnEl.removeAttribute("download");
+        btnEl.classList.add("btn-disabled");
         codeBox.classList.remove("show");
+      } else {
+        btnEl.classList.remove("btn-disabled");
+        btnEl.setAttribute("download", "");
+        if (isTv) {
+          btnEl.textContent = "⬇ Download TV APK (" + APP_CONFIG.tvVersion + ")";
+          btnEl.href = APP_CONFIG.tvApkUrl;
+          codeBox.classList.add("show");
+        } else {
+          btnEl.textContent = "⬇ Download Mobile APK (" + APP_CONFIG.mobileVersion + ")";
+          btnEl.href = APP_CONFIG.mobileApkUrl;
+          codeBox.classList.remove("show");
+        }
       }
     }
 
@@ -803,7 +828,8 @@
     }
 
     function applyAvailability(hasMobile, hasTv) {
-      if (!hasMobile && !hasTv) return;
+      appStatus.mobile = hasMobile;
+      appStatus.tv = hasTv;
 
       document.getElementById("heroCtaRow").classList.remove("hidden");
       document.getElementById("heroHint").classList.remove("hidden");
@@ -811,17 +837,30 @@
       document.getElementById("deviceGrid").classList.remove("hidden");
       document.getElementById("installPanel").classList.remove("hidden");
 
+      var mobileBadge = document.getElementById("mobileBadge");
+      var mobileTag = document.getElementById("mobileVerTag");
       if (hasMobile) {
         document.getElementById("heroMobileBtn").classList.remove("hidden");
-        document.getElementById("cardMobile").classList.remove("hidden");
-      }
-      if (hasTv) {
-        document.getElementById("heroTvBtn").classList.remove("hidden");
-        document.getElementById("cardTv").classList.remove("hidden");
+        mobileBadge.textContent = "YOUR DEVICE";
+        mobileBadge.className = "card-badge recommended";
+        mobileTag.textContent = "FREE MOBILE APK • " + APP_CONFIG.mobileVersion;
+      } else {
+        mobileBadge.textContent = "COMING SOON";
+        mobileBadge.className = "card-badge soon";
+        mobileTag.textContent = "MOBILE APK • COMING SOON";
       }
 
-      if (hasMobile !== hasTv) {
-        document.getElementById("deviceGrid").classList.add("single");
+      var tvBadge = document.getElementById("tvBadge");
+      var tvTag = document.getElementById("tvVerTag");
+      if (hasTv) {
+        document.getElementById("heroTvBtn").classList.remove("hidden");
+        tvBadge.textContent = "DOLBY 5.1";
+        tvBadge.className = "card-badge dolby";
+        tvTag.textContent = "TV REMOTE APK • " + APP_CONFIG.tvVersion;
+      } else {
+        tvBadge.textContent = "COMING SOON";
+        tvBadge.className = "card-badge soon";
+        tvTag.textContent = "TV REMOTE APK • COMING SOON";
       }
 
       var isTvBrowser = /Android TV|BRAVIA|AFT|MiTV|SmartTV/i.test(navigator.userAgent || "");
@@ -837,7 +876,9 @@
       .then(function (data) {
         applyAvailability(Boolean(data.mobile), Boolean(data.tv));
       })
-      .catch(function () {});
+      .catch(function () {
+        applyAvailability(false, false);
+      });
 
     var row1Items = [
       { text: "ACTION", cls: "red" },
