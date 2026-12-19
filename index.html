@@ -38,7 +38,6 @@
       line-height: 1.5;
     }
 
-    /* Top Header */
     .topbar {
       max-width: 1040px;
       margin: 0 auto;
@@ -105,14 +104,12 @@
       box-shadow: 0 0 8px #22c55e;
     }
 
-    /* Main Container */
     .container {
       max-width: 960px;
       margin: 0 auto;
       padding: 16px 18px 44px;
     }
 
-    /* Hero */
     .hero {
       text-align: center;
       padding: 20px 6px 28px;
@@ -235,7 +232,6 @@
       color: var(--muted);
     }
 
-    /* Section Header */
     .section-head {
       text-align: center;
       margin: 26px 0 18px;
@@ -261,7 +257,6 @@
       margin-top: 4px;
     }
 
-    /* Pick Your Device (Only Android Mobile & Android TV) */
     .device-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -362,7 +357,6 @@
       border-radius: 8px;
     }
 
-    /* Active Install & Download Panel */
     .install-panel {
       background: linear-gradient(135deg, rgba(229, 9, 20, 0.12), rgba(13, 14, 19, 0.96) 55%);
       border: 1.5px solid rgba(229, 9, 20, 0.38);
@@ -512,7 +506,6 @@
       margin-top: 6px;
     }
 
-    /* Animated Genre Marquee Box */
     .marquee-box {
       background: var(--card);
       border: 1.5px solid rgba(229, 9, 20, 0.3);
@@ -617,7 +610,6 @@
       100% { transform: translate3d(0, 0, 0); }
     }
 
-    /* Footer */
     .footer {
       text-align: center;
       margin-top: 24px;
@@ -646,7 +638,6 @@
   </header>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
       <h1>Everything You <span>Love</span> to Watch</h1>
       <div class="hero-colon"><i></i><i></i></div>
@@ -663,17 +654,16 @@
       </div>
 
       <div class="hero-cta-row">
-        <a id="heroMobileBtn" class="btn-primary" href="#" download>
+        <a id="heroMobileBtn" class="btn-primary" href="./jj-movies.apk" download>
           ⬇ Download Mobile APK
         </a>
-        <a id="heroTvBtn" class="btn-secondary" href="#" download>
+        <a id="heroTvBtn" class="btn-secondary" href="./jj-movies-tv.apk" download>
           📺 Download Android TV APK
         </a>
       </div>
       <div class="hero-hint">Only available on Android Mobile &amp; Android TV • Choose your device below</div>
     </section>
 
-    <!-- Device Selector (Only Android Mobile & Android TV) -->
     <div class="section-head">
       <div class="section-eyebrow">GET JJ MOVIES</div>
       <h2>Pick your device</h2>
@@ -688,7 +678,7 @@
           <h3>ANDROID MOBILE</h3>
         </div>
         <div class="device-sub">Android Phones &amp; Tablets</div>
-        <span id="mobileVerTag" class="device-tag">FREE MOBILE APK • v1.0.5</span>
+        <span id="mobileVerTag" class="device-tag">FREE MOBILE APK • v2.0.12</span>
       </div>
 
       <div id="cardTv" class="device-card" onclick="selectDevice('tv')">
@@ -702,7 +692,6 @@
       </div>
     </section>
 
-    <!-- Dynamic Install & Download Box -->
     <section class="install-panel">
       <div>
         <h3 id="panelTitle">JJ Movies for Android Mobile</h3>
@@ -721,7 +710,7 @@
           <span class="step-chip"><b>3.</b> Install &amp; Watch</span>
         </div>
 
-        <a id="panelDlBtn" class="btn-primary" href="#" download>
+        <a id="panelDlBtn" class="btn-primary" href="./jj-movies.apk" download>
           ⬇ Download Mobile APK
         </a>
       </div>
@@ -736,7 +725,6 @@
       </div>
     </section>
 
-    <!-- Animated Genre Marquee ("WE LOVE THIS") -->
     <section class="marquee-box" aria-label="Featured Genres">
       <div class="marquee-label">♥ WE LOVE THIS</div>
 
@@ -755,13 +743,10 @@
   </main>
 
   <script>
-    // ============================================================
-    // MEE APK DOWNLOAD LINKS & VERSIONS IKKADA UPDATE CHEYANDI
-    // ============================================================
     var APP_CONFIG = {
-      mobileApkUrl: "https://github.com/YOUR_USERNAME/YOUR_MOBILE_REPO/releases/latest/download/jj-movies.apk",
-      mobileVersion: "v1.0.5",
-      tvApkUrl: "https://github.com/YOUR_USERNAME/YOUR_TV_REPO/releases/latest/download/jj-movies-tv.apk",
+      mobileApkUrl: "./jj-movies.apk",
+      mobileVersion: "v2.0.12",
+      tvApkUrl: "./jj-movies-tv.apk",
       tvVersion: "v2.0.1",
       tvDownloaderCode: "543210"
     };
@@ -807,7 +792,6 @@
       setTimeout(function () { btn.textContent = "Copy Code"; }, 1800);
     }
 
-    // Build seamless looping genre rows
     var row1Items = [
       { text: "ACTION", cls: "red" },
       { text: "FANTASY", cls: "" },
@@ -831,7 +815,6 @@
     function populateMarquee(elId, list) {
       var el = document.getElementById(elId);
       var html = "";
-      // Repeat 4 times for seamless 50% translate3d infinite loop
       for (var r = 0; r < 4; r++) {
         for (var i = 0; i < list.length; i++) {
           html += '<span class="genre-word ' + list[i].cls + '">' + list[i].text + '</span>';
@@ -844,7 +827,6 @@
     populateMarquee("marqueeRow1", row1Items);
     populateMarquee("marqueeRow2", row2Items);
 
-    // Auto-select Android TV if opened on a TV browser
     if (/Android TV|BRAVIA|AFT|MiTV|SmartTV/i.test(navigator.userAgent || "")) {
       selectDevice("tv");
     } else {
